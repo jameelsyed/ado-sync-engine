@@ -1,0 +1,156 @@
+{
+    "version": "0.2.0",
+    "inputs": [
+        {
+            "id": "confirmLive",
+            "type": "promptString",
+            "description": "LIVE RUN: this WRITES to Axia ADO. Type yes to allow it, anything else keeps the lock closed.",
+            "default": "no"
+        }
+    ],
+    "configurations": [
+        {
+            "name": "1. Audit: preflight only (read-only)",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "program": "${workspaceFolder}/readonly_audit.py",
+            "args": ["--client", "HMM-USA", "--preflight-only", "--env-file", "${userHome}/.adosync.env"],
+            "cwd": "${workspaceFolder}",
+            "env": { "PYDEVD_USE_SYS_MONITORING": "0" },
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "2. Audit: full report (read-only)",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "program": "${workspaceFolder}/readonly_audit.py",
+            "args": ["--client", "HMM-USA", "--env-file", "${userHome}/.adosync.env"],
+            "cwd": "${workspaceFolder}",
+            "env": { "PYDEVD_USE_SYS_MONITORING": "0" },
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "3. Audit: full report, no title hints (read-only)",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "program": "${workspaceFolder}/readonly_audit.py",
+            "args": ["--client", "HMM-USA", "--no-title-hints", "--env-file", "${userHome}/.adosync.env"],
+            "cwd": "${workspaceFolder}",
+            "env": { "PYDEVD_USE_SYS_MONITORING": "0" },
+            "console": "integratedTerminal",
+            "justMyCode": true
+        },
+        {
+            "name": "4. adosync: validate with connections (reads only)",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "module": "adosync",
+            "args": ["--env-file", "${userHome}/.adosync.env", "validate", "--connect"],
+            "cwd": "${workspaceFolder}",
+            "env": { "PYDEVD_USE_SYS_MONITORING": "0", "PYTHONPATH": "${workspaceFolder}/src" },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "5. adosync: discover Hino types and states (reads only)",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "module": "adosync",
+            "args": ["--env-file", "${userHome}/.adosync.env", "discover", "--side", "client", "--client", "HMM-USA"],
+            "cwd": "${workspaceFolder}",
+            "env": { "PYDEVD_USE_SYS_MONITORING": "0", "PYTHONPATH": "${workspaceFolder}/src" },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "6. adosync: discover Axia types and states (reads only)",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "module": "adosync",
+            "args": ["--env-file", "${userHome}/.adosync.env", "discover", "--side", "axia"],
+            "cwd": "${workspaceFolder}",
+            "env": { "PYDEVD_USE_SYS_MONITORING": "0", "PYTHONPATH": "${workspaceFolder}/src" },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "7. adosync: dry run for Hino (writes only a local CSV)",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "module": "adosync",
+            "args": ["--env-file", "${userHome}/.adosync.env", "run", "--client", "HMM-USA", "--mode", "dry_run"],
+            "cwd": "${workspaceFolder}",
+            "env": { "PYDEVD_USE_SYS_MONITORING": "0", "PYTHONPATH": "${workspaceFolder}/src" },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "8. adosync: health check",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "module": "adosync",
+            "args": ["health"],
+            "cwd": "${workspaceFolder}",
+            "env": { "PYDEVD_USE_SYS_MONITORING": "0", "PYTHONPATH": "${workspaceFolder}/src" },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "9. Tests (offline, no network)",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "module": "pytest",
+            "args": ["-q"],
+            "cwd": "${workspaceFolder}",
+            "env": { "PYDEVD_USE_SYS_MONITORING": "0", "PYTHONPATH": "${workspaceFolder}/src" },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "10. adosync: dry run, re-check every item (writes only a local CSV)",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "module": "adosync",
+            "args": ["--env-file", "${userHome}/.adosync.env", "run", "--client", "HMM-USA", "--mode", "dry_run", "--full-rescan"],
+            "cwd": "${workspaceFolder}",
+            "env": { "PYDEVD_USE_SYS_MONITORING": "0", "PYTHONPATH": "${workspaceFolder}/src" },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "11. adosync: LIVE run for Hino (WRITES to Axia, asks you to type yes)",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "module": "adosync",
+            "args": ["--env-file", "${userHome}/.adosync.env", "run", "--client", "HMM-USA", "--mode", "live"],
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYDEVD_USE_SYS_MONITORING": "0",
+                "PYTHONPATH": "${workspaceFolder}/src",
+                "ADOSYNC_ALLOW_LIVE": "${input:confirmLive}"
+            },
+            "console": "integratedTerminal"
+        },
+        {
+            "name": "12. adosync: LIVE run, re-check every item (WRITES to Axia, asks you to type yes)",
+            "type": "debugpy",
+            "request": "launch",
+            "python": "${workspaceFolder}/.venv/Scripts/python.exe",
+            "module": "adosync",
+            "args": ["--env-file", "${userHome}/.adosync.env", "run", "--client", "HMM-USA", "--mode", "live", "--full-rescan"],
+            "cwd": "${workspaceFolder}",
+            "env": {
+                "PYDEVD_USE_SYS_MONITORING": "0",
+                "PYTHONPATH": "${workspaceFolder}/src",
+                "ADOSYNC_ALLOW_LIVE": "${input:confirmLive}"
+            },
+            "console": "integratedTerminal"
+        }
+    ]
+}

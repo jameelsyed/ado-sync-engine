@@ -1,0 +1,88 @@
+# Hino Motors Manufacturing U.S.A. (tenant value already used on 32 existing Axia items).
+tenant: HMM-USA
+enabled: true
+mode: dry_run                   # change to live only after reviewing a dry run report
+
+client:
+  org_url: https://dev.azure.com/HMM-USA
+  project: HMM D365 Managed Services
+  pat_secret: pat-hmm-usa       # read from environment variable PAT_HMM_USA
+
+axia_defaults:                  # where NEW Axia items for this client land. One area path per client, never shared.
+  area_path: 'D365 AMS request tracking\Hino Motors'
+  iteration_path: 'D365 AMS request tracking'      # default iteration for new items
+
+selector:
+  tag: "AXIA Sync"              # only Hino items carrying this tag are synced
+  extra_wiql: ""               # optional extra condition, for example: [System.AreaPath] UNDER 'Project\Support'
+
+# Hino type -> Axia type. Hino Phase and Workstream items are not synced as items.
+types:
+  Enhancement: Enhancement
+  Ticket: Enhancement
+  Request: Request
+  Bug: Enhancement
+
+# Hino state -> Axia state, per type. Leave empty on the first dry run: the run prints every
+# Hino state it met, so you can fill these in from real data.
+states:
+  Enhancement:
+    New: New
+    Active: Active
+    Waiting: Waiting
+    Closed: Closed
+  Ticket:
+    New: New
+    Active: Active
+    Waiting: Waiting
+    Closed: Closed
+  Bug:
+    New: New
+    Active: Active
+    Closed: Closed
+  Request:
+    New: New
+    Approved: Approved
+    Active: Active
+    FUT: FUT
+    Waiting: Waiting
+    Closed: Closed
+
+inbound:
+  fields:                       # Hino field -> Axia field (Hino owns these)
+    System.Title: System.Title
+    System.Description: System.Description
+    Microsoft.VSTS.Common.Priority: Microsoft.VSTS.Common.Priority
+    System.AssignedTo: Custom.ExternalADOWorkItemAssignedTo
+  title_prefix: "{Sync} "
+  description_prefix: 'This work item was automatically migrated from {tenant} <a href="{source_url}">(Work Item #{id})</a><br><br>'
+  source_url_template: "https://hmm-usa.visualstudio.com/HMM%20D365%20Managed%20Services/_workitems/edit/{id}/"
+  parent_path: false
+  #description_footer: true      # adds source id, Hino link, and the Hino parent path to the Axia description
+  #parent_path: true             # flattens Enhancement > Phase > Workstream into text
+  #parent_depth: 4
+  create_skip_client_states: [] # for example [Closed] to avoid back-filling old closed Hino items
+  copy_tags: true
+  identity_format: display_name
+  create_only_fields: [System.State, System.Description]
+
+# Comments are copied from the client to Axia only. Nothing Huron writes in Axia is ever sent to the client.
+comments:
+  inbound: true                  # set true after reviewing the audit's "Comments Check" sheet. Copies ALL history.
+  style: legacy               # legacy = the header an earlier sync used (carries the comment id), if one exists
+  timezone: UTC                   # only used by style legacy
+  update_edited: false            # re-copy a client comment that was edited later
+  skip_if_same_text_exists: true  # a comment already in Axia with the same text counts as copied (earlier copies)
+  header: "Copied from {tenant}, comment by {author} on {created}"
+
+# Axia -> Hino write-back. Off until Hino approves write access. Axia owns these fields.
+outbound:
+  enabled: false
+  fields: {}
+  # Example once approved:
+  # fields:
+  #   Custom.SupportEffortforecast: Custom.EffortForecast
+
+health:
+  max_age_hours: 6
+overlap_minutes: 10

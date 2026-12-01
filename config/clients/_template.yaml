@@ -1,0 +1,43 @@
+# Template for a new client. Copy to clients/<name>.yaml (files starting with _ are ignored).
+# Onboarding steps: 1) export the client's work items, 2) fill types, 3) run once in dry_run
+# and read the unmapped states printed at the end, 4) fill states, 5) dry run again, 6) go live.
+tenant: CLIENT-KEY              # value stored in Custom.ExternalADOTenant on Axia items. Must be unique.
+enabled: true
+mode: dry_run
+
+client:
+  org_url: https://dev.azure.com/CLIENT_ORG
+  project: CLIENT_PROJECT
+  pat_secret: pat-client-key    # environment variable PAT_CLIENT_KEY
+
+axia_defaults:                  # where NEW Axia items for this client land. One area path per client, never shared.
+  area_path: 'AXIA_PROJECT\CLIENT_AREA'
+  iteration_path: 'AXIA_PROJECT\ITERATION_NAME'      # default iteration for new items
+
+selector:
+  tag: "AXIA Sync"
+  extra_wiql: ""
+
+types:                          # client type: Axia type
+  Enhancement: Enhancement
+
+states:                         # per client type, client state: Axia state
+  Enhancement: {}
+
+inbound:
+  fields:
+    System.Title: System.Title
+    System.Description: System.Description
+  title_prefix: ""
+  description_footer: false     # true needs System.Description in fields
+  parent_path: false
+  create_skip_client_states: []
+
+outbound:
+  enabled: false
+  fields: {}                    # Axia field: client field. A field may be inbound or outbound, never both.
+
+# hook: adosync.hooks.example:demo_hook   # optional code for nuances config cannot express
+health:
+  max_age_hours: 6
+overlap_minutes: 10

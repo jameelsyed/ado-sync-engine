@@ -1,0 +1,9 @@
+# The Axia AMS organization (one for all clients). Replace the placeholders.
+org_url: https://dev.azure.com/AXIAConsulting
+project: D365 AMS request tracking
+pat_secret: pat-axia            # read from environment variable PAT_AXIA
+tag: "AXIA Sync"                # tag the old sync used; kept so existing items stay recognised
+link_fields:                    # the two fields the old sync already uses (confirm with: adosync discover --side axia)
+  tenant: Custom.ExternalADOTenant
+  id: Custom.ExternalADOWorkItemId
+
