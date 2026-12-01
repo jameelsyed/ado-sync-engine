@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # adosync: multi-client Azure DevOps sync
 
 One engine, one config file per client. Syncs tagged work items from each client's Azure DevOps (ADO)
@@ -181,3 +182,6 @@ src/adosync/mapping.py        mapping, hashing, plan_changes (shared by sync and
 src/adosync/ado_gateway.py    all azure-devops library calls
 tests/                        offline tests with an in-memory fake of Azure DevOps
 ```
+=======
+# ado-sync-engine
+>>>>>>> bff37697033346c8d69e9641dc690b1980191dae
